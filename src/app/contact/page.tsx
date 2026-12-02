@@ -23,7 +23,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Header */}
-      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center">
@@ -71,7 +71,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500 transition-colors"
                     placeholder="Tu nombre completo"
                   />
                 </div>
@@ -82,7 +82,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500 transition-colors"
                     placeholder="tu@email.com"
                   />
                 </div>
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-none focus:border-primary-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-hidden focus:border-primary-500 transition-colors"
                   >
                     <option value="">Selecciona un asunto</option>
                     <option value="soporte">Soporte Tecnico</option>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     rows={5}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500 transition-colors resize-none"
                     placeholder="Describe tu consulta..."
                   />
                 </div>

@@ -157,7 +157,7 @@ export default function CompetitorsPage() {
                         {(item.followers / 1000).toFixed(0)}k
                       </span>
                       <div
-                        className="w-full bg-gradient-to-t from-primary-600 to-primary-400 rounded-t-md transition-all"
+                        className="w-full bg-linear-to-t from-primary-600 to-primary-400 rounded-t-md transition-all"
                         style={{
                           height: `${(item.followers / maxFollowers) * 100}%`,
                           minHeight: '8px',

@@ -27,7 +27,6 @@ export function VideoPreview({
 }: VideoPreviewProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   // Obtener el subtitulo actual basado en el tiempo
   const getCurrentSubtitle = useCallback(() => {
@@ -64,16 +63,11 @@ export function VideoPreview({
     return () => clearInterval(interval)
   }, [isPlaying, duration])
 
-  // Cambiar imagen basado en el tiempo
-  useEffect(() => {
-    if (images.length === 0) return
-    const timePerImage = duration / images.length
-    const newIndex = Math.min(
-      Math.floor(currentTime / timePerImage),
-      images.length - 1
-    )
-    setCurrentImageIndex(newIndex)
-  }, [currentTime, images, duration])
+  // Imagen actual según el tiempo: se calcula al renderizar (antes se copiaba a
+  // un estado desde un efecto, lo que forzaba un render extra en cada cambio).
+  const currentImageIndex = images.length === 0
+    ? 0
+    : Math.min(Math.floor(currentTime / (duration / images.length)), images.length - 1)
 
   const platformLabels = {
     tiktok: 'TikTok',
@@ -86,12 +80,13 @@ export function VideoPreview({
   return (
     <div className={`relative ${className}`}>
       {/* Contenedor 9:16 */}
-      <div className="relative w-full max-w-[320px] mx-auto aspect-[9/16] bg-dark-bg rounded-2xl overflow-hidden border border-dark-border shadow-2xl shadow-primary-500/10">
+      <div className="relative w-full max-w-[320px] mx-auto aspect-9/16 bg-dark-bg rounded-2xl overflow-hidden border border-dark-border shadow-2xl shadow-primary-500/10">
         
         {/* Fondo: imagen real o gradiente */}
         {images.length > 0 ? (
           <>
-            {/* Imagen de fondo real */}
+            {/* Imagen de fondo real (archivos subidos, URL blob:): next/image no puede optimizarlas */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images[currentImageIndex]}
               alt="Video frame"
@@ -103,7 +98,7 @@ export function VideoPreview({
         ) : (
           <>
             {/* Gradiente de fondo cuando no hay imagenes */}
-            <div className="absolute inset-0 bg-gradient-to-b from-primary-900/80 via-dark-bg to-indigo-900/80" />
+            <div className="absolute inset-0 bg-linear-to-b from-primary-900/80 via-dark-bg to-indigo-900/80" />
             {/* Efecto de particulas/decoracion */}
             <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary-500/20 rounded-full blur-3xl animate-pulse" />
             <div className="absolute bottom-1/3 right-1/4 w-24 h-24 bg-indigo-500/20 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
@@ -112,10 +107,10 @@ export function VideoPreview({
 
         {/* Header del video */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-          <span className="text-xs bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full text-white font-medium">
+          <span className="text-xs bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full text-white font-medium">
             {platformLabels[platform]}
           </span>
-          <span className="text-xs bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full text-white font-mono">
+          <span className="text-xs bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-full text-white font-mono">
             {Math.floor(currentTime / 60)}:{Math.floor(currentTime % 60).toString().padStart(2, '0')} / 0:{duration.toString().padStart(2, '0')}
           </span>
         </div>
@@ -138,7 +133,7 @@ export function VideoPreview({
         <div className="absolute inset-0 flex items-center justify-center z-10">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className={`w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-all ${
+            className={`w-16 h-16 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center hover:bg-white/30 transition-all ${
               isPlaying ? 'opacity-0 hover:opacity-100' : 'opacity-100'
             }`}
           >
@@ -158,7 +153,7 @@ export function VideoPreview({
         {/* Subtitulos animados */}
         <div className="absolute bottom-14 left-3 right-3 z-10 text-center">
           {getCurrentSubtitle() && (
-            <p className="text-white text-sm bg-black/70 backdrop-blur-sm px-3 py-2 rounded-lg inline-block max-w-full animate-fade-in drop-shadow-lg">
+            <p className="text-white text-sm bg-black/70 backdrop-blur-xs px-3 py-2 rounded-lg inline-block max-w-full animate-fade-in drop-shadow-lg">
               {getCurrentSubtitle()}
             </p>
           )}
@@ -193,19 +188,19 @@ export function VideoPreview({
         {/* Lateral TikTok-style (likes, comments, etc) */}
         <div className="absolute right-3 bottom-32 flex flex-col items-center gap-4 z-10">
           <div className="flex flex-col items-center">
-            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center">
               <span className="text-lg">❤️</span>
             </div>
             <span className="text-[10px] text-white mt-0.5">24.5K</span>
           </div>
           <div className="flex flex-col items-center">
-            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center">
               <span className="text-lg">💬</span>
             </div>
             <span className="text-[10px] text-white mt-0.5">892</span>
           </div>
           <div className="flex flex-col items-center">
-            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center">
               <span className="text-lg">↗️</span>
             </div>
             <span className="text-[10px] text-white mt-0.5">Share</span>

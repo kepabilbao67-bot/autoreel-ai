@@ -131,7 +131,7 @@ export default function SchedulerPage() {
       </div>
 
       {/* Vista semanal - Navegacion */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between">
         <button
           onClick={() => navigateWeek(-1)}
           className="p-2 rounded-lg text-dark-muted hover:text-white hover:bg-dark-hover transition-colors"
@@ -206,7 +206,7 @@ export default function SchedulerPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-white truncate">{post.video_title}</p>
                   <div className="flex items-center gap-3 mt-1">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium border ${platformColors[post.platform]}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-medium border ${platformColors[post.platform]}`}>
                       {post.platform}
                     </span>
                     <span className="flex items-center gap-1 text-xs text-dark-muted">
@@ -251,7 +251,7 @@ export default function SchedulerPage() {
                   type="text"
                   value={newPost.videoId}
                   onChange={(e) => setNewPost({ ...newPost, videoId: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500"
                   placeholder="ID del video a publicar"
                 />
               </div>
@@ -261,7 +261,7 @@ export default function SchedulerPage() {
                 <select
                   value={newPost.platform}
                   onChange={(e) => setNewPost({ ...newPost, platform: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-none focus:border-primary-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-hidden focus:border-primary-500"
                 >
                   <option value="tiktok">TikTok</option>
                   <option value="reels">Instagram Reels</option>
@@ -275,7 +275,7 @@ export default function SchedulerPage() {
                   type="datetime-local"
                   value={newPost.scheduledAt}
                   onChange={(e) => setNewPost({ ...newPost, scheduledAt: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-none focus:border-primary-500"
+                  className="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white focus:outline-hidden focus:border-primary-500"
                 />
               </div>
             </div>

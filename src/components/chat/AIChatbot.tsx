@@ -143,7 +143,7 @@ export function AIChatbot() {
                   <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center shrink-0">
                     <Sparkles className="w-4 h-4 text-white" />
                   </div>
-                  <div className="bg-dark-hover/50 border border-dark-border rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
+                  <div className="bg-dark-hover/50 border border-dark-border rounded-2xl rounded-tl-xs px-4 py-3 max-w-[85%]">
                     <p className="text-sm text-gray-200">
                       ¡Hola! 👋 Soy tu asistente de IA para crear contenido viral. ¿En que puedo ayudarte hoy?
                     </p>
@@ -182,8 +182,8 @@ export function AIChatbot() {
                 <div
                   className={`rounded-2xl px-4 py-3 max-w-[80%] text-sm ${
                     message.role === 'user'
-                      ? 'bg-primary-500/20 border border-primary-500/30 text-white rounded-tr-sm'
-                      : 'bg-dark-hover/50 border border-dark-border text-gray-200 rounded-tl-sm'
+                      ? 'bg-primary-500/20 border border-primary-500/30 text-white rounded-tr-xs'
+                      : 'bg-dark-hover/50 border border-dark-border text-gray-200 rounded-tl-xs'
                   }`}
                 >
                   {message.role === 'assistant' ? (
@@ -206,7 +206,7 @@ export function AIChatbot() {
                 <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center shrink-0">
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
-                <div className="bg-dark-hover/50 border border-dark-border rounded-2xl rounded-tl-sm px-4 py-3">
+                <div className="bg-dark-hover/50 border border-dark-border rounded-2xl rounded-tl-xs px-4 py-3">
                   <div className="flex gap-1.5">
                     <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                     <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -229,7 +229,7 @@ export function AIChatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Escribe tu pregunta..."
-                className="flex-1 bg-dark-hover/50 border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/25 transition-colors"
+                className="flex-1 bg-dark-hover/50 border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/25 transition-colors"
                 disabled={isTyping}
               />
               <button

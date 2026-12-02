@@ -101,8 +101,8 @@ export default function DashboardPage() {
       </div>
 
       {/* Seccion Pregunta a la IA */}
-      <div className="relative overflow-hidden rounded-2xl border border-primary-500/20 bg-gradient-to-r from-primary-500/5 via-dark-card to-primary-500/5 p-6">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/5 to-transparent pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl border border-primary-500/20 bg-linear-to-r from-primary-500/5 via-dark-card to-primary-500/5 p-6">
+        <div className="absolute inset-0 bg-linear-to-r from-primary-500/5 to-transparent pointer-events-none" />
         <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-purple flex items-center justify-center">
@@ -121,7 +121,7 @@ export default function DashboardPage() {
                 onChange={(e) => setAiQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAiQuery()}
                 placeholder="Ej: Dame ideas para un video de cocina..."
-                className="flex-1 bg-dark-hover/50 border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/25 transition-colors"
+                className="flex-1 bg-dark-hover/50 border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/25 transition-colors"
               />
               <button
                 onClick={handleAiQuery}
@@ -171,7 +171,7 @@ export default function DashboardPage() {
               href={action.href}
               className="group relative overflow-hidden rounded-xl border border-dark-border bg-dark-card p-4 text-center hover:border-primary-500/40 transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/5"
             >
-              <div className={`w-10 h-10 mx-auto rounded-xl bg-gradient-to-r ${action.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`w-10 h-10 mx-auto rounded-xl bg-linear-to-r ${action.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
                 <action.icon className="w-5 h-5 text-white" />
               </div>
               <p className="text-sm font-medium text-white">{action.label}</p>
@@ -240,7 +240,7 @@ export default function DashboardPage() {
                 <div key={day.day} className="flex-1 flex flex-col items-center gap-2">
                   <div className="w-full flex flex-col justify-end h-28">
                     <div
-                      className="w-full rounded-t-md bg-gradient-to-t from-primary-600 to-primary-400 transition-all duration-500"
+                      className="w-full rounded-t-md bg-linear-to-t from-primary-600 to-primary-400 transition-all duration-500"
                       style={{ height: `${(day.videos / day.max) * 100}%`, minHeight: day.videos > 0 ? '8px' : '2px' }}
                     />
                   </div>
@@ -278,7 +278,7 @@ export default function DashboardPage() {
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-sm font-medium">{item.title}</span>
                   {item.isNew && (
-                    <Badge variant="info" className="text-[9px] px-1.5 py-0">NUEVO</Badge>
+                    <Badge variant="info" className="px-1.5 py-0">NUEVO</Badge>
                   )}
                 </div>
                 <p className="text-xs text-dark-muted">{item.description}</p>

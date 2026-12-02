@@ -75,7 +75,7 @@ export default function VideosPage() {
       {/* Lista de videos */}
       <div className="space-y-3">
         {filteredVideos.map((video) => (
-          <Card key={video.id} className="!p-4">
+          <Card key={video.id} className="p-4!">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center">

@@ -448,7 +448,7 @@ export default function EditorPage() {
   return (
     <div className="flex flex-col h-[calc(100vh-80px)] gap-2 overflow-hidden">
       {/* HEADER */}
-      <div className="flex items-center justify-between px-1 flex-shrink-0">
+      <div className="flex items-center justify-between px-1 shrink-0">
         <div className="flex items-center gap-2">
           <Film className="w-5 h-5 text-primary-400" />
           <h1 className="text-lg font-bold">Editor de Video</h1>
@@ -475,7 +475,7 @@ export default function EditorPage() {
           )}
           {!aiGenerating && photos.length > 0 && (
             <button onClick={generateAIVideo}
-              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-90 text-white rounded-lg text-sm font-medium">
+              className="flex items-center gap-1.5 px-4 py-2 bg-linear-to-r from-purple-600 to-pink-500 hover:opacity-90 text-white rounded-lg text-sm font-medium">
               <Loader2 className={`w-4 h-4 ${aiGenerating ? 'animate-spin' : ''}`} /> Animar con IA
             </button>
           )}
@@ -488,8 +488,8 @@ export default function EditorPage() {
 
       {/* ERROR */}
       {error && (
-        <div className="flex-shrink-0 flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-sm text-red-400">
-          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+        <div className="shrink-0 flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-sm text-red-400">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
           <button onClick={() => setError('')} className="ml-auto"><X className="w-4 h-4" /></button>
         </div>
@@ -497,7 +497,7 @@ export default function EditorPage() {
 
       {/* ESTADO IA */}
       {aiGenerating && (
-        <div className="flex-shrink-0 bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
+        <div className="shrink-0 bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
           <div className="flex items-center gap-2">
             <Loader2 className="w-4 h-4 text-purple-400 animate-spin" />
             <span className="text-sm text-purple-300 font-medium">{aiStatus}</span>
@@ -507,7 +507,7 @@ export default function EditorPage() {
 
       {/* VIDEO IA GENERADO */}
       {aiVideoUrl && (
-        <div className="flex-shrink-0 bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
+        <div className="shrink-0 bg-purple-500/10 border border-purple-500/30 rounded-xl p-3">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-purple-300 font-medium flex items-center gap-2">
               <Check className="w-4 h-4" /> Video IA generado
@@ -523,7 +523,7 @@ export default function EditorPage() {
 
       {/* EXPORT PROGRESS */}
       {(exporting || (downloadReady && statusMsg)) && (
-        <div className={`flex-shrink-0 border rounded-xl p-3 ${downloadReady ? 'bg-green-500/10 border-green-500/30' : 'bg-primary-500/10 border-primary-500/30'}`}>
+        <div className={`shrink-0 border rounded-xl p-3 ${downloadReady ? 'bg-green-500/10 border-green-500/30' : 'bg-primary-500/10 border-primary-500/30'}`}>
           <div className="flex items-center gap-2">
             {exporting ? <Loader2 className="w-4 h-4 text-primary-400 animate-spin" /> : <Check className="w-4 h-4 text-green-400" />}
             <span className={`text-sm font-medium ${downloadReady ? 'text-green-400' : 'text-primary-300'}`}>{statusMsg} {exporting ? `${exportPct}%` : ''}</span>
@@ -539,7 +539,7 @@ export default function EditorPage() {
       {/* MAIN AREA */}
       <div className="flex-1 flex flex-col lg:flex-row gap-2 min-h-0 overflow-hidden">
         {/* PANEL IZQUIERDO */}
-        <div className="w-full lg:w-52 flex-shrink-0 bg-dark-card border border-dark-border rounded-xl p-3 overflow-y-auto space-y-3">
+        <div className="w-full lg:w-52 shrink-0 bg-dark-card border border-dark-border rounded-xl p-3 overflow-y-auto space-y-3">
           <div>
             <p className="text-[11px] font-bold text-dark-muted uppercase mb-1">① Fotos</p>
             <div onDrop={handleDrop} onDragOver={(e) => e.preventDefault()}
@@ -554,11 +554,11 @@ export default function EditorPage() {
           <div>
             <p className="text-[11px] font-bold text-dark-muted uppercase mb-1">② Texto</p>
             <input type="text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Texto del video..."
-              className="w-full px-2 py-1.5 bg-dark-bg border border-dark-border rounded-lg text-xs text-white placeholder:text-dark-muted focus:outline-none focus:border-primary-500" />
+              className="w-full px-2 py-1.5 bg-dark-bg border border-dark-border rounded-lg text-xs text-white placeholder:text-dark-muted focus:outline-hidden focus:border-primary-500" />
             <div className="flex gap-1 mt-1.5">
               {(['top', 'center', 'bottom'] as const).map((p) => (
                 <button key={p} onClick={() => setTextPos(p)}
-                  className={`flex-1 text-[9px] py-1 rounded ${textPos === p ? 'bg-primary-500 text-white' : 'bg-dark-bg text-dark-muted'}`}>
+                  className={`flex-1 text-[9px] py-1 rounded-sm ${textPos === p ? 'bg-primary-500 text-white' : 'bg-dark-bg text-dark-muted'}`}>
                   {p === 'top' ? 'Arriba' : p === 'center' ? 'Centro' : 'Abajo'}
                 </button>
               ))}
@@ -566,7 +566,7 @@ export default function EditorPage() {
             <div className="flex gap-1 mt-1">
               {[1, 2, 3].map((s) => (
                 <button key={s} onClick={() => setTextSize(s)}
-                  className={`flex-1 text-[9px] py-1 rounded ${textSize === s ? 'bg-primary-500 text-white' : 'bg-dark-bg text-dark-muted'}`}>
+                  className={`flex-1 text-[9px] py-1 rounded-sm ${textSize === s ? 'bg-primary-500 text-white' : 'bg-dark-bg text-dark-muted'}`}>
                   {s === 1 ? 'S' : s === 2 ? 'M' : 'L'}
                 </button>
               ))}
@@ -577,7 +577,7 @@ export default function EditorPage() {
             <p className="text-[11px] font-bold text-dark-muted uppercase mb-1">③ Musica</p>
             {['⚡Energetico', '🌊Calmado', '🔥Epico', '🎉Divertido'].map((m) => (
               <button key={m} onClick={() => setMusicStyle(musicStyle === m ? '' : m)}
-                className={`w-full text-left text-[11px] px-2 py-1.5 rounded mb-0.5 ${
+                className={`w-full text-left text-[11px] px-2 py-1.5 rounded-sm mb-0.5 ${
                   musicStyle === m ? 'bg-primary-500/20 text-primary-400' : 'text-dark-muted hover:text-white'
                 }`}>
                 {m} {musicStyle === m && <Check className="w-3 h-3 inline" />}
@@ -622,7 +622,7 @@ export default function EditorPage() {
             {photos.length > 1 && !exporting && (
               <button
                 onClick={() => { if (!playing && currentIdx >= photos.length - 1) setCurrentIdx(0); setPlaying(!playing) }}
-                className="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white/25 backdrop-blur flex items-center justify-center hover:bg-white/40">
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center hover:bg-white/40">
                 {playing ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-white ml-0.5" />}
               </button>
             )}
@@ -649,7 +649,7 @@ export default function EditorPage() {
 
       {/* BARRA DE PROGRESO HACIA 2 MINUTOS */}
       {photos.length > 0 && (
-        <div className="flex-shrink-0 flex items-center gap-2 px-1">
+        <div className="shrink-0 flex items-center gap-2 px-1">
           <span className="text-[10px] text-dark-muted whitespace-nowrap">
             {reached2Min ? '✅ Video largo listo!' : `Faltan ${Math.max(0, photosFor2Min - photos.length)} fotos para 2 min`}
           </span>
@@ -662,14 +662,16 @@ export default function EditorPage() {
       )}
 
       {/* TIMELINE */}
-      <div className="flex-shrink-0 bg-dark-card border border-dark-border rounded-xl p-2 overflow-x-auto">
+      <div className="shrink-0 bg-dark-card border border-dark-border rounded-xl p-2 overflow-x-auto">
         {photos.length > 0 ? (
           <div className="flex gap-1.5 items-center">
             {photos.map((p, i) => (
               <div key={p.id} onClick={() => { setCurrentIdx(i); setPlaying(false) }}
-                className={`relative flex-shrink-0 w-11 h-11 rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${
+                className={`relative shrink-0 w-11 h-11 rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${
                   i === currentIdx ? 'border-primary-500 scale-110' : 'border-transparent hover:border-white/30'
                 }`}>
+                {/* Foto subida por el usuario (data: URL): next/image no puede optimizarla */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.src} alt="" className="w-full h-full object-cover" />
                 <button onClick={(e) => { e.stopPropagation(); removePhoto(p.id) }}
                   className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-red-500 rounded-full flex items-center justify-center">
@@ -678,7 +680,7 @@ export default function EditorPage() {
               </div>
             ))}
             <button onClick={() => fileRef.current?.click()}
-              className="flex-shrink-0 w-11 h-11 rounded-lg border-2 border-dashed border-dark-border flex items-center justify-center hover:border-primary-500/50">
+              className="shrink-0 w-11 h-11 rounded-lg border-2 border-dashed border-dark-border flex items-center justify-center hover:border-primary-500/50">
               <Plus className="w-3 h-3 text-dark-muted" />
             </button>
           </div>

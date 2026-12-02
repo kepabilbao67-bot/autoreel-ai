@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Play, Code, Book, Zap, Lock, Server, Database } from 'lucide-react'
+import { Play, Code, Book, Lock, Server, Database } from 'lucide-react'
 
 // Documentacion de la API
 const endpoints = [
@@ -9,9 +9,9 @@ const endpoints = [
     method: 'GET',
     path: '/api/videos',
     description: 'Obtener videos del usuario',
-    params: 'userId (query)',
+    params: 'Requiere sesion iniciada (cookie). El usuario sale de la sesion.',
     example: {
-      request: 'GET /api/videos?userId=user_123',
+      request: 'GET /api/videos',
       response: '{ "videos": [{ "id": "vid_1", "title": "Mi Video", "status": "completed" }] }',
     },
   },
@@ -19,9 +19,9 @@ const endpoints = [
     method: 'POST',
     path: '/api/videos',
     description: 'Crear un nuevo video',
-    params: 'userId, topic, platform, duration, style, language (body)',
+    params: 'topic, platform, duration, style, language (body). Requiere sesion.',
     example: {
-      request: '{ "userId": "user_123", "topic": "Marketing Digital", "platform": "tiktok", "duration": 30, "style": "professional", "language": "es" }',
+      request: '{ "topic": "Marketing Digital", "platform": "tiktok", "duration": 30, "style": "professional", "language": "es" }',
       response: '{ "video": { "id": "vid_2", "title": "Marketing Digital", "status": "draft" } }',
     },
   },
@@ -29,9 +29,9 @@ const endpoints = [
     method: 'DELETE',
     path: '/api/videos',
     description: 'Eliminar un video',
-    params: 'id, userId (query)',
+    params: 'id (query). Requiere sesion.',
     example: {
-      request: 'DELETE /api/videos?id=vid_1&userId=user_123',
+      request: 'DELETE /api/videos?id=vid_1',
       response: '{ "message": "Video eliminado" }',
     },
   },
@@ -77,11 +77,11 @@ const endpoints = [
   },
   {
     method: 'POST',
-    path: '/api/payments/create-checkout',
+    path: '/api/payments',
     description: 'Crear sesion de checkout',
-    params: 'priceId, userId (body)',
+    params: 'plan: creator | business (body). Requiere sesion.',
     example: {
-      request: '{ "priceId": "price_xxx", "userId": "user_123" }',
+      request: '{ "plan": "creator" }',
       response: '{ "url": "https://checkout.stripe.com/..." }',
     },
   },
@@ -98,7 +98,7 @@ export default function DocsPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Header */}
-      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center">
@@ -170,7 +170,7 @@ export default function DocsPage() {
             >
               {/* Header del endpoint */}
               <div className="flex items-center gap-3 px-5 py-4 border-b border-dark-border">
-                <span className={`px-2 py-0.5 rounded text-xs font-bold border ${methodColors[endpoint.method]}`}>
+                <span className={`px-2 py-0.5 rounded-sm text-xs font-bold border ${methodColors[endpoint.method]}`}>
                   {endpoint.method}
                 </span>
                 <code className="text-sm text-white font-mono">{endpoint.path}</code>
@@ -180,7 +180,7 @@ export default function DocsPage() {
               {/* Detalles */}
               <div className="px-5 py-4 space-y-3">
                 <p className="text-sm text-dark-muted sm:hidden">{endpoint.description}</p>
-                <div>
+                <div className="sm:mt-3">
                   <span className="text-xs font-medium text-dark-muted">Parametros:</span>
                   <p className="text-sm text-dark-text mt-1">{endpoint.params}</p>
                 </div>

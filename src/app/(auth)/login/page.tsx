@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Mail, Lock, Eye, EyeOff, LogIn, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 
 // Pagina de inicio de sesion
 export default function LoginPage() {
+  const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
@@ -32,8 +34,9 @@ export default function LoginPage() {
         throw new Error(data.error || 'Error al iniciar sesion')
       }
 
-      // Login exitoso - redirigir al dashboard
-      window.location.href = '/dashboard'
+      // Login exitoso - redirigir al dashboard (refresh: el servidor ve la cookie nueva)
+      router.replace('/dashboard')
+      router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error desconocido')
     } finally {
@@ -63,7 +66,7 @@ export default function LoginPage() {
 
   // Acceso rapido demo (sin necesidad de cuentas)
   const handleDemoAccess = () => {
-    window.location.href = '/dashboard'
+    router.push('/dashboard')
   }
 
   return (
@@ -82,7 +85,7 @@ export default function LoginPage() {
       {/* Boton de acceso rapido demo */}
       <button
         onClick={handleDemoAccess}
-        className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium transition-all shadow-lg shadow-purple-500/25"
+        className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium transition-all shadow-lg shadow-purple-500/25"
       >
         <Sparkles className="w-5 h-5" />
         <span>Entrar al Dashboard (Demo)</span>
