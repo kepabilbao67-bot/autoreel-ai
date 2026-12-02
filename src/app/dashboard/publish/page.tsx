@@ -138,7 +138,7 @@ export default function PublishPage() {
                       )}
                     </div>
                     {connected && (
-                      <Badge variant="success" className="ml-auto text-[10px]">
+                      <Badge variant="success" className="ml-auto">
                         Conectado
                       </Badge>
                     )}

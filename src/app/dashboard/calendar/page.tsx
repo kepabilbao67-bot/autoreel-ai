@@ -171,7 +171,7 @@ export default function CalendarPage() {
                       {dayPosts.slice(0, 2).map((post) => (
                         <div
                           key={post.id}
-                          className={`text-[10px] truncate px-1 py-0.5 rounded ${
+                          className={`text-[10px] truncate px-1 py-0.5 rounded-sm ${
                             platformConfig[post.platform]?.badge || ''
                           }`}
                         >

@@ -167,7 +167,7 @@ export function NotificationBell() {
                     {!notification.read && (
                       <button
                         onClick={() => markAsRead(notification.id)}
-                        className="p-1 rounded text-dark-muted hover:text-green-400 transition-colors"
+                        className="p-1 rounded-sm text-dark-muted hover:text-green-400 transition-colors"
                         title="Marcar como leida"
                       >
                         <Check className="w-3 h-3" />

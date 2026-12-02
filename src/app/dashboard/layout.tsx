@@ -223,7 +223,7 @@ export default function DashboardLayout({
         <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
           <Crown className="w-4 h-4 text-yellow-400" />
           <span className="text-sm text-yellow-300">Plan Business</span>
-          <Badge variant="success" className="ml-auto text-[10px]">PRO</Badge>
+          <Badge variant="success" className="ml-auto">PRO</Badge>
         </div>
       </div>
 
@@ -283,7 +283,7 @@ export default function DashboardLayout({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
           <div className="fixed inset-y-0 left-0 w-64 glass border-r border-dark-border z-50 flex flex-col animate-slide-in-left">
@@ -304,7 +304,7 @@ export default function DashboardLayout({
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary-500/10 border border-primary-500/20">
                   <Crown className="w-4 h-4 text-primary-400" />
                   <span className="text-sm text-primary-300">Plan Starter</span>
-                  <Badge variant="info" className="ml-auto text-[10px]">FREE</Badge>
+                  <Badge variant="info" className="ml-auto">FREE</Badge>
                 </div>
               </div>
               {/* Dashboard link */}

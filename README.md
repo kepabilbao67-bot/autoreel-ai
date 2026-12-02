@@ -5,7 +5,7 @@ Plataforma SaaS impulsada por IA para crear videos automaticos y virales para Ti
 ## Stack Tecnologico
 
 - **Framework:** Next.js 15.1 con App Router
-- **Frontend:** React 19, TypeScript 5.7, Tailwind CSS 3.4
+- **Frontend:** React 19, TypeScript 5.7, Tailwind CSS 4
 - **Animaciones:** Framer Motion 12
 - **IA:** OpenAI GPT-4o, ElevenLabs, Replicate
 - **Base de datos:** Supabase (PostgreSQL + Auth + Storage)

@@ -98,7 +98,7 @@ export default function DocsPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Header */}
-      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center">
@@ -170,7 +170,7 @@ export default function DocsPage() {
             >
               {/* Header del endpoint */}
               <div className="flex items-center gap-3 px-5 py-4 border-b border-dark-border">
-                <span className={`px-2 py-0.5 rounded text-xs font-bold border ${methodColors[endpoint.method]}`}>
+                <span className={`px-2 py-0.5 rounded-sm text-xs font-bold border ${methodColors[endpoint.method]}`}>
                   {endpoint.method}
                 </span>
                 <code className="text-sm text-white font-mono">{endpoint.path}</code>
@@ -180,7 +180,7 @@ export default function DocsPage() {
               {/* Detalles */}
               <div className="px-5 py-4 space-y-3">
                 <p className="text-sm text-dark-muted sm:hidden">{endpoint.description}</p>
-                <div>
+                <div className="sm:mt-3">
                   <span className="text-xs font-medium text-dark-muted">Parametros:</span>
                   <p className="text-sm text-dark-text mt-1">{endpoint.params}</p>
                 </div>

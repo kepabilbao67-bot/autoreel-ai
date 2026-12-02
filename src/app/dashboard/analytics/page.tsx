@@ -98,7 +98,7 @@ export default function AnalyticsPage() {
               {engagementData.map((item) => (
                 <div key={item.day} className="flex flex-col items-center gap-2 flex-1">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-primary-600 to-accent-500 transition-all"
+                    className="w-full rounded-t-lg bg-linear-to-t from-primary-600 to-accent-500 transition-all"
                     style={{ height: `${item.value}%` }}
                   />
                   <span className="text-xs text-dark-muted">{item.day}</span>
@@ -123,7 +123,7 @@ export default function AnalyticsPage() {
                   <span className="text-sm w-20">{item.hour}</span>
                   <div className="flex-1 h-3 bg-dark-bg rounded-full overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-primary-500 to-accent-500"
+                      className="h-full rounded-full bg-linear-to-r from-primary-500 to-accent-500"
                       style={{ width: `${item.engagement}%` }}
                     />
                   </div>

@@ -85,7 +85,7 @@ export default function LoginPage() {
       {/* Boton de acceso rapido demo */}
       <button
         onClick={handleDemoAccess}
-        className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium transition-all shadow-lg shadow-purple-500/25"
+        className="w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-medium transition-all shadow-lg shadow-purple-500/25"
       >
         <Sparkles className="w-5 h-5" />
         <span>Entrar al Dashboard (Demo)</span>

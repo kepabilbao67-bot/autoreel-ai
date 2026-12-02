@@ -35,7 +35,7 @@ export function Progress({ value, max = 100, label, showPercentage = true, size 
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className={`${sizeStyles[size]} rounded-full bg-gradient-to-r from-primary-500 to-accent-500`}
+          className={`${sizeStyles[size]} rounded-full bg-linear-to-r from-primary-500 to-accent-500`}
         />
       </div>
     </div>

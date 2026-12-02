@@ -79,7 +79,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Header */}
-      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center">
@@ -124,7 +124,7 @@ export default function BlogPage() {
         {/* Articulo destacado */}
         <div className="mb-12 rounded-2xl border border-dark-border bg-dark-card overflow-hidden hover:border-primary-500/30 transition-colors">
           <div className="grid md:grid-cols-2 gap-0">
-            <div className="bg-gradient-to-br from-primary-500/20 to-accent-500/20 p-8 flex items-center justify-center min-h-[250px]">
+            <div className="bg-linear-to-br from-primary-500/20 to-accent-500/20 p-8 flex items-center justify-center min-h-[250px]">
               <div className="text-center">
                 <div className="w-16 h-16 rounded-full bg-primary-500/20 flex items-center justify-center mx-auto mb-4">
                   <Play className="w-8 h-8 text-primary-400" />
@@ -161,7 +161,7 @@ export default function BlogPage() {
               className="rounded-xl border border-dark-border bg-dark-card overflow-hidden hover:border-primary-500/30 transition-all hover:shadow-lg hover:shadow-primary-500/5"
             >
               {/* Imagen placeholder */}
-              <div className="h-40 bg-gradient-to-br from-primary-500/10 to-accent-500/10 flex items-center justify-center">
+              <div className="h-40 bg-linear-to-br from-primary-500/10 to-accent-500/10 flex items-center justify-center">
                 <Tag className="w-8 h-8 text-primary-400/50" />
               </div>
 

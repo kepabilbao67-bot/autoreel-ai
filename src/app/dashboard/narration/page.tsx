@@ -238,7 +238,7 @@ export default function NarrationPage() {
                   </div>
                   <div className="h-2 bg-dark-border rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-primary-500 to-purple-500 rounded-full"
+                      className="h-full bg-linear-to-r from-primary-500 to-purple-500 rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${progress}%` }}
                       transition={{ duration: 0.3 }}

@@ -370,9 +370,9 @@ Generado con AutoReel AI - autoreel-ai.vercel.app
                           {file.preview ? (
                             // Vista previa de un archivo subido (URL blob:): next/image no puede optimizarla
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={file.preview} alt={file.name} className="w-full h-20 object-cover rounded" />
+                            <img src={file.preview} alt={file.name} className="w-full h-20 object-cover rounded-sm" />
                           ) : (
-                            <div className="w-full h-20 flex items-center justify-center bg-dark-bg rounded">
+                            <div className="w-full h-20 flex items-center justify-center bg-dark-bg rounded-sm">
                               {file.type.startsWith('video/') ? (
                                 <Film className="w-8 h-8 text-dark-muted" />
                               ) : (

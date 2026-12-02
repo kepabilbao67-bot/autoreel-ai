@@ -188,7 +188,7 @@ export default function ThumbnailsPage() {
           <Card>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-2">
                   <Type className="w-4 h-4 text-primary-400" />
                   <h3 className="font-semibold text-sm">Texto</h3>
                 </div>

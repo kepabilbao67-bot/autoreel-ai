@@ -140,7 +140,7 @@ export default function MusicPage() {
         {filteredTracks.map((track) => (
           <Card
             key={track.id}
-            className={`!p-0 transition-all ${
+            className={`p-0! transition-all ${
               selectedTrack === track.id ? 'ring-2 ring-primary-500' : ''
             }`}
           >
@@ -180,7 +180,7 @@ export default function MusicPage() {
                 </div>
 
                 {/* Gradient indicator */}
-                <div className={`hidden sm:block w-16 h-2 rounded-full bg-gradient-to-r ${moodColors[track.mood]}`} />
+                <div className={`hidden sm:block w-16 h-2 rounded-full bg-linear-to-r ${moodColors[track.mood]}`} />
 
                 {/* Select button */}
                 <Button

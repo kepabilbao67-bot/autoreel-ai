@@ -61,8 +61,8 @@ export default function TemplatesPage() {
       {/* Grid de plantillas */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filtered.map((template) => (
-          <Card key={template.id} className="!p-0 overflow-hidden">
-            <div className={`h-32 bg-gradient-to-br ${template.color} relative`}>
+          <Card key={template.id} className="p-0! overflow-hidden">
+            <div className={`h-32 bg-linear-to-br ${template.color} relative`}>
               <div className="absolute inset-0 flex items-center justify-center">
                 <Sparkles className="w-10 h-10 text-white/80" />
               </div>

@@ -106,7 +106,7 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen bg-dark-bg">
       {/* Header */}
-      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-dark-border bg-dark-bg/80 backdrop-blur-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-purple flex items-center justify-center">
@@ -199,9 +199,9 @@ export default function PricingPage() {
                 {plan.features.map((feature) => (
                   <li key={feature.name} className="flex items-center gap-3 text-sm">
                     {feature.included ? (
-                      <Check className="w-4 h-4 text-green-400 flex-shrink-0" />
+                      <Check className="w-4 h-4 text-green-400 shrink-0" />
                     ) : (
-                      <X className="w-4 h-4 text-dark-muted flex-shrink-0" />
+                      <X className="w-4 h-4 text-dark-muted shrink-0" />
                     )}
                     <span className={feature.included ? 'text-dark-text' : 'text-dark-muted'}>
                       {feature.name}
@@ -242,9 +242,9 @@ export default function PricingPage() {
                 >
                   <span className="text-sm font-medium text-white">{faq.question}</span>
                   {openFaq === index ? (
-                    <ChevronUp className="w-4 h-4 text-dark-muted flex-shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-dark-muted shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-dark-muted flex-shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-dark-muted shrink-0" />
                   )}
                 </button>
                 {openFaq === index && (

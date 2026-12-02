@@ -39,7 +39,7 @@ export function Avatar({ src, alt = '', name, size = 'md', className = '' }: Ava
     <div
       className={`
         ${sizeStyles[size]} rounded-full flex items-center justify-center
-        bg-gradient-to-br from-primary-500 to-accent-500 text-white font-medium
+        bg-linear-to-br from-primary-500 to-accent-500 text-white font-medium
         ${className}
       `}
     >

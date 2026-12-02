@@ -308,7 +308,7 @@ export default function LandingPage() {
               <span className="text-sm text-dark-muted">Potenciado por GPT-4o + ElevenLabs</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight sm:leading-none">
               De Idea a Video Viral
               <br />
               <span className="gradient-text">en 60 Segundos</span>
@@ -387,7 +387,7 @@ export default function LandingPage() {
                     </p>
                     <div className="mt-4 space-y-2">
                       <div className="h-2 bg-primary-500/20 rounded-full overflow-hidden">
-                        <div className="h-full w-3/4 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full animate-pulse-slow" />
+                        <div className="h-full w-3/4 bg-linear-to-r from-primary-500 to-accent-500 rounded-full animate-pulse-slow" />
                       </div>
                       <p className="text-xs text-dark-muted">Generando guion con IA...</p>
                     </div>
@@ -460,7 +460,7 @@ export default function LandingPage() {
 
       {/* How it Works */}
       <section id="how-it-works" className="py-20 px-4 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-950/20 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-primary-950/20 to-transparent" />
         <div className="relative max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -562,7 +562,7 @@ export default function LandingPage() {
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3">
-                      <Check className="w-5 h-5 text-primary-400 flex-shrink-0" />
+                      <Check className="w-5 h-5 text-primary-400 shrink-0" />
                       <span className="text-sm text-dark-muted">{feature}</span>
                     </li>
                   ))}
@@ -585,7 +585,7 @@ export default function LandingPage() {
 
       {/* Testimonials */}
       <section className="py-20 px-4 relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-950/10 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-accent-950/10 to-transparent" />
         <div className="relative max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -683,7 +683,7 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="card-glass p-12 relative overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-accent-600/10" />
+            <div className="absolute inset-0 bg-linear-to-r from-primary-600/10 to-accent-600/10" />
             <div className="relative">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
                 Empieza a Crear Videos Virales Hoy
